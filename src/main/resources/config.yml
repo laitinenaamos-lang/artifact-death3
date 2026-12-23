@@ -1,0 +1,56 @@
+# All times are in ticks (20 ticks = 1 second), speeds in blocks per second unless it says "per tick".
+
+freeze:
+  rise-blocks: 1.5            # the frozen player slowly rises this far (less if there is a ceiling)
+  rise-ticks: 40              # how long that rise takes
+  aura-particles-per-tick: 45 # thick cloud (about like an ender pearl's trail); purple = totem, yellow = trident
+
+totem:
+  rip-interval-ticks: 20      # one totem rips out of the player every 1 second
+  rip-speed: 1.0              # blocks/second while flying out to the orbit
+  orbit-radius: 3.0           # blocks from the player (the particle cloud fades out beyond this distance too)
+  spin-up-ticks: 100          # time to speed the spin up from 0 to max-orbit-speed
+  max-orbit-speed: 4.0        # blocks/second along the orbit at the end of the spin-up
+  collapse-ticks: 100         # time the orbit shrinks until the totems are inside the player
+  collapse-min-radius: 0.3
+  collapse-max-omega: 18.0    # radians/second at the moment of the explosion
+  hover-ticks: 30             # how long the surviving totem hovers before gliding to the receiver
+  glide-speed: 2.0            # blocks/second the surviving totem glides at
+  glide-max-seconds: 30       # far-away receivers: speed is raised so it never takes longer than this
+
+trident:
+  pause-after-totem-ticks: 30 # only used when the victim had BOTH artifacts
+  out-ticks: 20               # the 4 tridents fly out of the player to their orbit
+  spin-ticks: 80              # spin-up while orbiting (same as the storm ability)
+  spin-start-degrees: 6.0     # degrees per tick
+  spin-end-degrees: 72.0
+  orbit-radius: 1.5           # blocks from the player, pointing up (same as the storm ability)
+  launch-interval-ticks: 10   # one trident flies up every half second
+  launch-speed: 2.5           # blocks per tick
+  ceiling-blocks: 55          # how high they fly up
+  rain-wait-ticks: 60         # 3 seconds after the last one flew up, the rain starts
+  rain-height: 50
+  rain-spread: 0.8
+  rain-pre-release-ticks: 20
+  rain-interval-ticks: 10     # one trident falls every half second; the 4th kills the player
+  rain-speed: 2.5             # blocks per tick
+  return-speed: 2.5           # the dead holder's trident flying to its new holder, blocks per tick
+
+# While a trident ritual runs the world is set to thunder, and extra lightning (effect only: no fire, no damage)
+# strikes around the player. 10 = ten times as often as vanilla thunderstorms.
+thunder:
+  frequency-multiplier: 10
+  radius-chunks: 6
+
+# Neptune's Trident rejects anyone who is not "chosen". When true, the receiver is
+# marked chosen through the console command  /choosetrident <player>  so the trident stays.
+auto-choose-trident-receiver: true
+
+# If an artifact holder dies WITHOUT a lethal damage event (e.g. /kill, setHealth(0) from another
+# plugin) the freeze ritual cannot run. The artifacts are still taken and sent to the receiver.
+fallback-use-animations: true
+
+# After an artifact is sent home its portal and frame stay locked, and one coordinate digit is shown per step.
+hunt:
+  lock-minutes: 60
+  reveal-minutes: 5
