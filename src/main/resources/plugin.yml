@@ -1,0 +1,58 @@
+name: ArtifactDeath
+version: 1.3.0
+main: com.artifactdeath.ArtifactDeathPlugin
+api-version: '1.21'
+description: Death rituals for the Totem of Life and Neptune's Trident - they are ripped out of the dying player and go to the killer.
+softdepend: [TotemOfLife, NeptunesTrident, TotemOfHolding, LivesReputation, HadesMedallion, CombatSystem]
+commands:
+  givetotemframe:
+    description: Gives the totem home item frame
+    permission: artifactdeath.admin
+  givetridentframe:
+    description: Gives the trident home item frame
+    permission: artifactdeath.admin
+  setwarppoint1:
+    description: First normal portal
+    permission: artifactdeath.admin
+  setwarppoint2:
+    description: Second normal portal
+    permission: artifactdeath.admin
+  setartifactwarppointtotem1:
+    description: First totem portal
+    permission: artifactdeath.admin
+  setartifactwarppointtotem2:
+    description: Second totem portal
+    permission: artifactdeath.admin
+  setartifactwarppointtrident1:
+    description: First trident portal
+    permission: artifactdeath.admin
+  setartifactwarppointtrident2:
+    description: Second trident portal
+    permission: artifactdeath.admin
+  removewarppoint:
+    description: Removes nearby portals
+    permission: artifactdeath.admin
+  settotembeacon:
+    description: Purple artifact beacon
+    permission: artifactdeath.admin
+  settridentbeacon:
+    description: Yellow artifact beacon
+    permission: artifactdeath.admin
+  artifactbeaconremove:
+    description: Removes nearby artifact beacons
+    permission: artifactdeath.admin
+  setartifactdisplaytotem:
+    description: Totem holder display
+    permission: artifactdeath.admin
+  setartifactdisplaytrident:
+    description: Trident holder display
+    permission: artifactdeath.admin
+  removeartifactdisplay:
+    description: Removes nearby displays
+    permission: artifactdeath.admin
+  artifactcommands:
+    description: Lists the artifact commands
+    permission: artifactdeath.admin
+permissions:
+  artifactdeath.admin:
+    default: op
